@@ -16,13 +16,15 @@ export function CitySearch({ onSelect, disabled }: CitySearchProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  // texto preenchido ao escolher uma cidade: não deve disparar nova busca
+  const chosenRef = useRef("");
 
   const trimmed = query.trim();
   const canSearch = trimmed.length >= 2;
   const visibleResults = canSearch ? results : [];
 
   useEffect(() => {
-    if (!canSearch) return;
+    if (!canSearch || trimmed === chosenRef.current) return;
 
     const timer = window.setTimeout(async () => {
       abortRef.current?.abort();
@@ -63,6 +65,7 @@ export function CitySearch({ onSelect, disabled }: CitySearchProps) {
   }, [canSearch, trimmed]);
 
   function handleSelect(place: GeocodeResult) {
+    chosenRef.current = place.label.trim();
     setQuery(place.label);
     setOpen(false);
     setResults([]);

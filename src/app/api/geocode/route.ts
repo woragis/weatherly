@@ -12,7 +12,8 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const results = await fetchGeocode(q);
+    // o provedor devolve a mesma cidade mais de uma vez
+    const results = [...new Map((await fetchGeocode(q)).map((r) => [r.label, r])).values()];
     return NextResponse.json(
       { results },
       {
