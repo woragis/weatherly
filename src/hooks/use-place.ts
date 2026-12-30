@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useGeolocation } from "@/hooks/use-geolocation";
 
@@ -11,9 +11,12 @@ export type Place = {
 };
 
 /**
- * Resolve o lugar atual: query params (?lat&lon&label) têm prioridade;
- * sem params, cai para a geolocalização do navegador.
+ * Resolve o lugar atual: query params (?lat&lon&label) têm prioridade; depois a
+ * última cidade escolhida (para não se perder ao trocar de tela); por fim, a
+ * geolocalização do navegador.
  */
+const LAST_PLACE = "weatherly:last-place";
+
 export function usePlace(): {
   place: Place | null;
   pending: boolean;
@@ -26,12 +29,30 @@ export function usePlace(): {
   const label = params.get("label");
   const hasParams = Number.isFinite(lat) && Number.isFinite(lon) && !!label;
 
-  const geo = useGeolocation(!hasParams);
+  // undefined: ainda não lemos o armazenamento; null: nada salvo
+  const [saved, setSaved] = useState<Place | null | undefined>(undefined);
+
+  useEffect(() => {
+    try {
+      if (hasParams) {
+        localStorage.setItem(LAST_PLACE, JSON.stringify({ label, latitude: lat, longitude: lon }));
+        return;
+      }
+      const raw = localStorage.getItem(LAST_PLACE);
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setSaved(raw ? (JSON.parse(raw) as Place) : null);
+    } catch {
+      setSaved(null);
+    }
+  }, [hasParams, label, lat, lon]);
+
+  const geo = useGeolocation(!hasParams && saved === null);
 
   const place = useMemo<Place | null>(() => {
     if (hasParams) {
       return { label: label as string, latitude: lat, longitude: lon };
     }
+    if (saved) return saved;
     if (geo.status === "granted" && geo.coords) {
       return {
         label: "Sua localização",
@@ -40,12 +61,13 @@ export function usePlace(): {
       };
     }
     return null;
-  }, [hasParams, label, lat, lon, geo.status, geo.coords]);
+  }, [hasParams, label, lat, lon, saved, geo.status, geo.coords]);
 
   return {
     place,
-    pending: !hasParams && (geo.status === "idle" || geo.status === "pending"),
-    errorMessage: !hasParams ? geo.errorMessage : null,
+    pending:
+      !hasParams && !saved && (saved === undefined || geo.status === "idle" || geo.status === "pending"),
+    errorMessage: !hasParams && !saved ? geo.errorMessage : null,
     requestGeo: geo.request,
   };
 }
