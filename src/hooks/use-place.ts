@@ -17,6 +17,23 @@ export type Place = {
  */
 const LAST_PLACE = "weatherly:last-place";
 
+export function loadLastPlace(): Place | null {
+  try {
+    const raw = localStorage.getItem(LAST_PLACE);
+    return raw ? (JSON.parse(raw) as Place) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLastPlace(place: Place) {
+  try {
+    localStorage.setItem(LAST_PLACE, JSON.stringify(place));
+  } catch {
+    // armazenamento indisponível: a escolha vale só para esta tela
+  }
+}
+
 export function usePlace(): {
   place: Place | null;
   pending: boolean;
@@ -33,17 +50,12 @@ export function usePlace(): {
   const [saved, setSaved] = useState<Place | null | undefined>(undefined);
 
   useEffect(() => {
-    try {
-      if (hasParams) {
-        localStorage.setItem(LAST_PLACE, JSON.stringify({ label, latitude: lat, longitude: lon }));
-        return;
-      }
-      const raw = localStorage.getItem(LAST_PLACE);
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setSaved(raw ? (JSON.parse(raw) as Place) : null);
-    } catch {
-      setSaved(null);
+    if (hasParams) {
+      saveLastPlace({ label: label as string, latitude: lat, longitude: lon });
+      return;
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSaved(loadLastPlace());
   }, [hasParams, label, lat, lon]);
 
   const geo = useGeolocation(!hasParams && saved === null);

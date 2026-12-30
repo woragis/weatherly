@@ -9,7 +9,7 @@ import { HourlyStrip } from "@/components/hourly-strip";
 import { MetricsRow } from "@/components/metrics-row";
 import { SiteLinks } from "@/components/site-links";
 import { useGeolocation } from "@/hooks/use-geolocation";
-import type { Place } from "@/hooks/use-place";
+import { loadLastPlace, saveLastPlace, type Place } from "@/hooks/use-place";
 import type { GeocodeResult, WeatherPayload, WeatherTheme } from "@/lib/open-weather";
 
 function placeKey(place: Place): string {
@@ -21,8 +21,22 @@ type WeatherShellProps = {
 };
 
 export function WeatherShell({ initialPlace = null }: WeatherShellProps) {
-  const geo = useGeolocation(!initialPlace);
   const [manualPlace, setManualPlace] = useState<Place | null>(initialPlace);
+  // só pede a localização depois de saber que não há cidade salva
+  const [needsGeo, setNeedsGeo] = useState(false);
+  const geo = useGeolocation(needsGeo);
+
+  useEffect(() => {
+    if (initialPlace) return;
+    const last = loadLastPlace();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (last) setManualPlace(last);
+    else setNeedsGeo(true);
+  }, [initialPlace]);
+
+  useEffect(() => {
+    if (manualPlace) saveLastPlace(manualPlace);
+  }, [manualPlace]);
   const [cache, setCache] = useState<{
     key: string;
     weather: WeatherPayload;
