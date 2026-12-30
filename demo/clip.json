@@ -1,0 +1,50 @@
+{
+ "name": "weatherly-clip",
+ "baseUrl": "https://weatherly.jezreel.dev",
+ "gifFps": 6,
+ "gifWidth": 720,
+ "steps": [
+  {
+   "goto": "/",
+   "caption": "Weatherly: o clima com clareza",
+   "wait": 2000
+  },
+  {
+   "fill": {
+    "into": "input[type=search]",
+    "value": ""
+   },
+   "wait": 200
+  },
+  {
+   "type": {
+    "into": "input[type=search]",
+    "text": "São Paulo"
+   },
+   "wait": 1600,
+   "caption": "Busque qualquer cidade"
+  },
+  {
+   "click": "button:has-text('São Paulo, São Paulo') >> nth=0",
+   "wait": 3500
+  },
+  {
+   "caption": "Agora: temperatura, sensação, umidade e vento",
+   "wait": 3000
+  },
+  {
+   "scroll": 450,
+   "wait": 3000,
+   "caption": "Próximas horas e próximos dias"
+  },
+  {
+   "scroll": -450,
+   "wait": 500
+  },
+  {
+   "click": "nav[aria-label='Navegação principal'] a:text-is('Radar')",
+   "caption": "Radar de chuva",
+   "wait": 10000
+  }
+ ]
+}
