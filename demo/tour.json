@@ -1,0 +1,29 @@
+{
+ "name": "weatherly-tour",
+ "baseUrl": "https://weatherly.jezreel.dev",
+ "gifFps": 8,
+ "steps": [
+  {
+   "goto": "/",
+   "caption": "Weatherly: o clima com clareza",
+   "wait": 1500
+  },
+  {
+   "type": {
+    "into": "input[type=search]",
+    "text": "São Paulo"
+   },
+   "caption": "Busque uma cidade",
+   "wait": 2000
+  },
+  {
+   "click": "text=/São Paulo.*(Brasil|Brazil|BR)/",
+   "wait": 3500
+  },
+  {
+   "scroll": 500,
+   "wait": 1500,
+   "caption": "Previsão das próximas horas e dias"
+  }
+ ]
+}

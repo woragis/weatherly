@@ -1,5 +1,9 @@
 # Weatherly (`saas-weatherly`)
 
+![Demonstração do Weatherly](docs/demo.gif)
+
+Roteiro da gravação em [`demo/tour.json`](demo/tour.json).
+
 App de clima focado em **portfólio / utilidade**: UI/UX, APIs externas, geolocalização e cache. Não é um produto de assinatura — o prefixo `saas-` é só o nome do repo.
 
 > Status: MVP web + mobile (Expo submodule) · **web em produção na Vercel**
