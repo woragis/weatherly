@@ -1,8 +1,12 @@
-# Weatherly (`saas-weatherly`)
+# Weatherly
+
+**Clima atual e previsão com geolocalização, busca de cidades, radar e favoritos.**
+
+[Abrir a demo](https://weatherly.jezreel.dev) · [Sobre o projeto](https://jezreel.dev/projetos/weatherly)
+
+> Em desenvolvimento: parte dos recursos ainda é simulada ou está incompleta.
 
 ![Demonstração do Weatherly](docs/demo.gif)
-
-Roteiro da gravação em [`demo/tour.json`](demo/tour.json).
 
 App de clima focado em **portfólio / utilidade**: UI/UX, APIs externas, geolocalização e cache. Não é um produto de assinatura — o prefixo `saas-` é só o nome do repo.
 
@@ -12,7 +16,7 @@ App de clima focado em **portfólio / utilidade**: UI/UX, APIs externas, geoloca
 |------|-----|
 | Web + BFF | https://github.com/woragis/saas-weatherly |
 | Mobile (submodule `mobile/`) | https://github.com/woragis/saas-weatherly-mobile |
-| **Demo (produção)** | https://saas-weatherly.vercel.app |
+| **Demo (produção)** | https://weatherly.jezreel.dev |
 
 ## Clone
 
@@ -47,7 +51,7 @@ Mesma superfície útil no Expo (`mobile/`): hero, métricas, hourly, daily, GPS
 
 ## Deploy (Vercel)
 
-Projeto: `saas-weatherly` · alias: https://saas-weatherly.vercel.app
+Projeto: `saas-weatherly` · alias: https://weatherly.jezreel.dev
 
 ```bash
 vercel link --yes --project saas-weatherly
@@ -60,9 +64,9 @@ vercel --prod
 | Variável | Escopo | Notas |
 |----------|--------|--------|
 | `OPENWEATHERMAP_API_KEY` | Production, Preview, Development | Free tier OWM; só no servidor |
-| `APP_URL` | Production/Preview: `https://saas-weatherly.vercel.app` · Dev: `http://localhost:3000` | metadataBase, sitemap, robots |
+| `APP_URL` | Production/Preview: `https://weatherly.jezreel.dev` · Dev: `http://localhost:3000` | metadataBase, sitemap, robots |
 
-Mobile em produção: `EXPO_PUBLIC_API_BASE=https://saas-weatherly.vercel.app`
+Mobile em produção: `EXPO_PUBLIC_API_BASE=https://weatherly.jezreel.dev`
 
 ## Smoke manual (web)
 
